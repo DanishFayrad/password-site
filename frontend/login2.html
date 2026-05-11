@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Items</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/login2.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+</head>
+
+<body>
+
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+      <div class="sidebar" id="sidebar">
+        <div class="logo">
+            <div class="logo-icon">
+                <img src="images/iCON (2).png">
+            </div>
+            <span>Password Manager</span>
+        </div>
+
+        <ul class="menu">
+            <li >
+                <a href="home_screen1.html">
+                    <img src="images/3 lines.png"> My Items
+                </a>
+            </li>
+
+            <li>
+                <a href="add items.html">
+                    <img src="images/Vector (15).png"> Add Items
+                </a>
+            </li>
+
+            <li class="active">
+                <a href="login_page.html">
+                    <img src="images/Vector (16).png"> Login
+                </a>
+            </li>
+
+            <li>
+                <a href="credit_card.html">
+                    <img src="images/Group (1).png"> Credit Card
+                </a>
+            </li>
+
+            <li>
+                <a href="secure_notes.html">
+                    <img src="images/icon-park-solid_notes.png"> Secure Notes
+                </a>
+            </li>
+
+            <li>
+                <a href="identity.html">
+                    <img src="images/Vector (17).png"> Identity
+                </a>
+            </li>
+        </ul>
+
+        <ul class="menu second">
+            <li>
+                <a href="favourites.html">
+                    <img src="images/Vector (18).png"> Favorites
+                </a>
+            </li>
+
+            <li>
+                <a href="settings.html">
+                    <img src="images/Setting Icon.png"> Settings
+                </a>
+            </li>
+        </ul>
+
+        <ul class="menu second">
+            <li><img src="images/PRO ICON.png"> Premium Plans</li>
+            <li><img src="images/Vector (19).png"> Terms and Condition</li>
+            <li><img src="images/Vector (20).png"> Privacy Policy</li>
+        </ul>
+
+        <div class="sidebar-card">
+            <div>Password Safety<br>Made Simple</div>
+            <button>Pro</button>
+            <img src="images/Group.png" class="card-img">
+        </div>
+    </div>
+
+
+  <div class="container">
+
+
+    <div class="header">
+      <h3>
+        <button class="topbar-menu-btn" id="topbarMenuBtn" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+        Add Items
+      </h3>
+      <button class="pro-btn">
+        <img src="images/PRO ICON (1).png" alt="icon"> Pro
+      </button>
+    </div>
+
+
+    <div class="icon-box">
+      <img src="images/Lock-login.png" alt="icon">
+      <p>Figma <img src="images/edit_svgrepo.com.png" alt="icon"></p>
+    </div>
+
+
+    <form>
+
+      <div class="input-group">
+        <div class="label-line">
+          <span>Username</span>
+        </div>
+        <div class="password-box2">
+          <input type="text" id="itemUsername" placeholder="Enter Username">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <div class="label-line">
+          <span>Password</span>
+        </div>
+        <div class="password-box">
+          <input type="password" id="password" placeholder="Enter password">
+          <span id="togglePassword">
+            <img src="images/hide_svgrepo.com (1).png" id="eyeIcon" alt="icon">
+          </span>
+        </div>
+        <p class="generate" id="openGenerator">Generate Password</p>
+      </div>
+
+      <div class="input-group">
+        <div class="label-line">
+          <span>URL</span>
+        </div>
+        <div class="password-box2">
+          <input type="text" id="itemUrl" placeholder="Enter the website URL">
+        </div>
+      </div>
+
+      <button class="save-btn" id="saveLoginBtn" type="button">
+        <img src="images/Save Icon.png" alt="icon"> Save
+      </button>
+
+
+      <div class="gen-modal" id="genModal">
+        <div class="gen-box">
+
+          <div class="gen-header">
+            <span>Generate Password</span>
+            <button class="close-gen" id="closeGen" type="button">✕</button>
+          </div>
+
+          <div class="gen-input">
+            <input type="text" id="generatedPassword" placeholder="A34nfj&">
+            <span class="copy-btn"><img src="images/copy_svgrepo.com.png" alt="copy"></span>
+          </div>
+
+          <div class="length">
+            Password length: <span id="lengthValue">6</span>
+          </div>
+
+          <input type="range" min="4" max="32" value="6" id="lengthSlider">
+
+          <div class="toggle-row">
+            <span>Uppercase letters</span>
+            <label class="switch">
+              <input type="checkbox" id="upper">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-row">
+            <span>Lowercase letters</span>
+            <label class="switch">
+              <input type="checkbox" id="lower" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-row">
+            <span>Numbers</span>
+            <label class="switch">
+              <input type="checkbox" id="numbers">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-row">
+            <span>Symbols</span>
+            <label class="switch">
+              <input type="checkbox" id="symbols">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <button class="generate-btn" type="button">Generate Password</button>
+
+        </div>
+      </div>
+
+    </form>
+
+  </div>
+
+  <script>
+
+    const sidebar = document.getElementById('sidebar');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+    const sidebarClose = document.getElementById('sidebarClose');
+    const topbarMenuBtn = document.getElementById('topbarMenuBtn');
+
+    function openSidebar() { sidebar.classList.add('open'); sidebarOverlay.classList.add('open'); }
+    function closeSidebar() { sidebar.classList.remove('open'); sidebarOverlay.classList.remove('open'); }
+
+    sidebarClose.addEventListener('click', closeSidebar);
+    sidebarOverlay.addEventListener('click', closeSidebar);
+    topbarMenuBtn.addEventListener('click', openSidebar);
+
+
+    const togglePassword = document.getElementById("togglePassword");
+    const passwordInput = document.getElementById("password");
+    const eyeIcon = document.getElementById("eyeIcon");
+
+    togglePassword.addEventListener("click", function () {
+      if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        eyeIcon.src = "images/i (2).png";
+      } else {
+        passwordInput.type = "password";
+        eyeIcon.src = "images/hide_svgrepo.com (1).png";
+      }
+    });
+
+
+    const openGen = document.getElementById("openGenerator");
+    const closeGen = document.getElementById("closeGen");
+    const modal = document.getElementById("genModal");
+
+    openGen.onclick = () => modal.style.display = "flex";
+    closeGen.onclick = () => modal.style.display = "none";
+
+    window.onclick = (e) => {
+      if (e.target === modal) modal.style.display = "none";
+    };
+
+
+    const slider = document.getElementById("lengthSlider");
+    const lengthValue = document.getElementById("lengthValue");
+
+    slider.oninput = function () {
+      lengthValue.textContent = this.value;
+    };
+  </script>
+
+  <script src="api.js"></script>
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const editId = urlParams.get('id');
+
+    if (editId) {
+      api.get(`/items/${editId}`).then(res => {
+        if(res && res.item && res.item.data) {
+           document.getElementById('itemUsername').value = res.item.data.username || '';
+           document.getElementById('password').value = res.item.data.password || '';
+           document.getElementById('itemUrl').value = res.item.data.url || '';
+        }
+      }).catch(err => console.error(err));
+    }
+
+    document.getElementById('saveLoginBtn').addEventListener('click', async () => {
+      const username = document.getElementById('itemUsername').value;
+      const password = document.getElementById('password').value;
+      const url = document.getElementById('itemUrl').value;
+
+      // We can extract a title from the URL or username
+      const title = url ? new URL(url.startsWith('http') ? url : 'https://' + url).hostname : (username || 'New Login');
+
+      try {
+        if (editId) {
+          await api.put(`/items/${editId}`, {
+            type: 'login',
+            title: title,
+            data: { username, password, url }
+          });
+        } else {
+          await api.post('/items', {
+            type: 'login',
+            title: title,
+            data: { username, password, url }
+          });
+        }
+        window.location.href = 'login_page.html';
+      } catch (err) {
+        alert(err.message);
+      }
+    });
+  </script>
+</body>
+
+</html>

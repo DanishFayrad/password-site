@@ -1,0 +1,213 @@
+.sidebar {
+  width: 260px;
+  border-right: 1px solid rgba(255,255,255,0.08);
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 100vh;
+  background: #0B0D11;
+  z-index: 1000;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.63);
+}
+
+.logo img {
+  width: 34px;
+  height: 34px;
+}
+
+.menu {
+  list-style: none;
+  margin-top: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.625);
+}
+
+.menu li {
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  color: #B7B7B7;
+  transition: 0.2s;
+}
+
+.menu li a {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.menu li img {
+  width: 16px;
+  height: 16px;
+}
+
+.menu li:hover {
+  background: #15171a;
+  color: #fff;
+}
+
+.menu li:nth-child(2) {
+  border-top: 1px solid rgba(255,255,255,0.12);
+  padding-top: 10px;
+}
+
+.menu.second li:nth-child(2) {
+  border-top: none;
+  padding-top: 10px;
+}
+
+.menu li a,
+.menu li a:focus,
+.menu li a:focus-visible {
+  outline: none;
+}
+
+.sidebar .menu li {
+  padding: 10px 12px;
+}
+
+.sidebar .menu li a {
+  padding: 0;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.sidebar .menu li a img {
+  width: 16px;
+  height: 16px;
+}
+
+.sidebar .menu li.active {
+  background: #15171a;
+  color: #fff;
+}
+
+.sidebar .menu li.active > a,
+.sidebar .menu li:hover > a {
+  background: transparent;
+}
+
+.sidebar .menu li.active::after {
+  display: none !important;
+}
+
+.second {
+  margin-top: 10px;
+}
+
+.sidebar .menu.second:last-of-type {
+  border-bottom: none;
+}
+
+.sidebar-card {
+  position: absolute;
+  bottom: 15px;
+  left: 16px;
+  right: 16px;
+  background: #101319;
+  padding: 14px;
+  border-radius: 14px;
+  font-size: 12px;
+  border: 1px solid rgba(255,255,255,0.07);
+}
+
+.sidebar-card button {
+  margin-top: 10px;
+  background: #4D5DFA;
+  border: none;
+  color: #fff;
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.card-img {
+  position: absolute;
+  right: 10px;
+  bottom: 5px;
+  width: 65px;
+}
+
+.sidebar-overlay,
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 999;
+}
+
+.sidebar-overlay.active,
+.overlay.show {
+  display: block;
+}
+
+/* Sidebar Hamburger (for pages that don't have it defined in their topbar) */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+  z-index: 1001;
+}
+
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: #fff;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+@media (max-width: 1024px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .sidebar {
+    left: -260px;
+    transition: left 0.3s ease;
+  }
+
+  .sidebar.open {
+    left: 0;
+  }
+
+  .sidebar-card {
+    left: 14px;
+    right: 14px;
+    bottom: 12px;
+  }
+
+  .menu {
+    padding-bottom: 4px;
+  }
+
+  .second {
+    margin-top: 4px;
+  }
+}

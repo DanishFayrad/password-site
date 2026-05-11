@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Favorites</title>
+  <link rel="stylesheet" href="css/favourites.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+</head>
+
+<body>
+
+
+  <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+
+      <div class="sidebar" id="sidebar">
+        <div class="logo">
+            <div class="logo-icon">
+                <img src="images/iCON (2).png">
+            </div>
+            <span>Password Manager</span>
+        </div>
+
+        <ul class="menu">
+            <li >
+                <a href="home_screen1.html">
+                    <img src="images/3 lines.png"> My Items
+                </a>
+            </li>
+
+            <li>
+                <a href="add items.html">
+                    <img src="images/Vector (15).png"> Add Items
+                </a>
+            </li>
+
+            <li>
+                <a href="login_page.html">
+                    <img src="images/Vector (16).png"> Login
+                </a>
+            </li>
+
+            <li>
+                <a href="credit_card.html">
+                    <img src="images/Group (1).png"> Credit Card
+                </a>
+            </li>
+
+            <li>
+                <a href="secure_notes.html">
+                    <img src="images/icon-park-solid_notes.png"> Secure Notes
+                </a>
+            </li>
+
+            <li>
+                <a href="identity.html">
+                    <img src="images/Vector (17).png"> Identity
+                </a>
+            </li>
+        </ul>
+
+        <ul class="menu second">
+            <li class="active">
+                <a href="favourites.html">
+                    <img src="images/Vector (18).png"> Favorites
+                </a>
+            </li>
+
+            <li>
+                <a href="settings.html">
+                    <img src="images/Setting Icon.png"> Settings
+                </a>
+            </li>
+        </ul>
+
+        <ul class="menu second">
+            <li><img src="images/PRO ICON.png"> Premium Plans</li>
+            <li><img src="images/Vector (19).png"> Terms and Condition</li>
+            <li><img src="images/Vector (20).png"> Privacy Policy</li>
+        </ul>
+
+        <div class="sidebar-card">
+            <div>Password Safety<br>Made Simple</div>
+            <button>Pro</button>
+            <img src="images/Group.png" class="card-img">
+        </div>
+    </div>
+
+
+  <div class="main" id="main">
+
+
+    <div class="topbar">
+      <div class="top-title">
+        <button class="hamburger" id="hamburger" onclick="toggleSidebar()">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <div class="arrow-box">
+          <img src="images/BACK ARROW.png">
+        </div>
+        <div class="arrow-box" onclick="goNext()">
+          <img src="images/reverse arrow.png" alt="arrow">
+        </div>
+        <h2>Favorites</h2>
+      </div>
+      <button class="pro-btn">
+        <img src="images/PRO ICON (1).png"> Pro
+      </button>
+    </div>
+
+    <div class="divider"></div>
+
+
+    <div class="empty-state">
+      <div class="card-icon">
+        <img src="images/Group (7).png">
+      </div>
+      <p class="empty-text">No favorites yet</p>
+    </div>
+
+  </div>
+
+  <script src="api.js"></script>
+  <script>
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+      document.getElementById('overlay').classList.toggle('show');
+    }
+
+    function closeSidebar() {
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('overlay').classList.remove('show');
+    }
+
+    function goNext() {
+      window.location.href = "favourites2.html";
+    }
+
+    async function checkFavorites() {
+      try {
+        const res = await api.get('/items/favorites');
+        if (res.items && res.items.length > 0) {
+          window.location.href = "favourites2.html";
+        }
+      } catch (err) {
+        console.error('Failed to check favorites', err);
+      }
+    }
+
+    checkFavorites();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Items</title>
+  <link rel="stylesheet" href="css/identity2.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+</head>
+
+<body>
+
+
+  <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+
+      <div class="sidebar" id="sidebar">
+        <div class="logo">
+            <div class="logo-icon">
+                <img src="images/iCON (2).png">
+            </div>
+            <span>Password Manager</span>
+        </div>
+
+        <ul class="menu">
+            <li >
+                <a href="home_screen1.html">
+                    <img src="images/3 lines.png"> My Items
+                </a>
+            </li>
+
+            <li>
+                <a href="add items.html">
+                    <img src="images/Vector (15).png"> Add Items
+                </a>
+            </li>
+
+            <li>
+                <a href="login_page.html">
+                    <img src="images/Vector (16).png"> Login
+                </a>
+            </li>
+
+            <li>
+                <a href="credit_card.html">
+                    <img src="images/Group (1).png"> Credit Card
+                </a>
+            </li>
+
+            <li>
+                <a href="secure_notes.html">
+                    <img src="images/icon-park-solid_notes.png"> Secure Notes
+                </a>
+            </li>
+
+            <li class="active">
+                <a href="identity.html">
+                    <img src="images/Vector (17).png"> Identity
+                </a>
+            </li>
+        </ul>
+
+        <ul class="menu second">
+            <li>
+                <a href="favourites.html">
+                    <img src="images/Vector (18).png"> Favorites
+                </a>
+            </li>
+
+            <li>
+                <a href="settings.html">
+                    <img src="images/Setting Icon.png"> Settings
+                </a>
+            </li>
+        </ul>
+
+        <ul class="menu second">
+            <li><img src="images/PRO ICON.png"> Premium Plans</li>
+            <li><img src="images/Vector (19).png"> Terms and Condition</li>
+            <li><img src="images/Vector (20).png"> Privacy Policy</li>
+        </ul>
+
+        <div class="sidebar-card">
+            <div>Password Safety<br>Made Simple</div>
+            <button>Pro</button>
+            <img src="images/Group.png" class="card-img">
+        </div>
+    </div>
+
+
+  <div class="container">
+
+
+    <div class="header">
+      <div class="header-left">
+
+        <button class="hamburger" id="hamburger" onclick="toggleSidebar()">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <img src="images/BACK ARROW.png" class="nav-arrow-back" onclick="goBack()" alt="arrow">
+        <h3>Identity</h3>
+      </div>
+      <button class="pro-btn"><img src="images/PRO ICON (1).png" alt="icon"> Pro</button>
+    </div>
+
+
+    <div class="icon-box">
+      <img src="images/Group 1000003431.png" alt="icon">
+      <p>Identity<img src="images/edit_svgrepo.com.png" alt="icon"></p>
+    </div>
+
+
+    <form>
+
+      <div class="input-group">
+        <div class="label-line">
+          <span>First Name</span>
+          <div class="line"></div>
+        </div>
+        <div class="password-box2">
+          <input type="text" id="idFirst" placeholder="Type the first name">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <div class="label-line">
+          <span>Last Name</span>
+          <div class="line"></div>
+        </div>
+        <div class="password-box2">
+          <input type="text" id="idLast" placeholder="Type the last name">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <div class="label-line">
+          <span>Gender</span>
+          <div class="line"></div>
+        </div>
+        <div class="password-box2">
+          <input type="text" id="idGender" placeholder="Type the gender">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <div class="label-line">
+          <span>Birth Date</span>
+          <div class="line"></div>
+        </div>
+        <div class="password-box2">
+          <input type="date" id="idDob" placeholder="yyyy-mm-dd" pattern="\d{4}-\d{2}-\d{2}">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <div class="label-line">
+          <span>Occupation</span>
+          <div class="line"></div>
+        </div>
+        <div class="password-box2">
+          <input type="text" id="idOccupation" placeholder="Enter occupation">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <div class="label-line">
+          <span>Company</span>
+          <div class="line"></div>
+        </div>
+        <div class="password-box2">
+          <input type="text" id="idCompany" placeholder="Enter company">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <div class="label-line">
+          <span>Department</span>
+          <div class="line"></div>
+        </div>
+        <div class="password-box2">
+          <input type="text" id="idDepartment" placeholder="Enter department">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <div class="label-line">
+          <span>Job Title</span>
+          <div class="line"></div>
+        </div>
+        <div class="password-box2">
+          <input type="text" id="idJobTitle" placeholder="Enter job title">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <div class="label-line">
+          <span>Address</span>
+          <div class="line"></div>
+        </div>
+        <div class="password-box2">
+          <input type="text" id="idAddress" placeholder="Enter address">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <div class="label-line">
+          <span>E-mail</span>
+          <div class="line"></div>
+        </div>
+        <div class="password-box2">
+          <input type="text" id="idEmail" placeholder="Enter e-mail address">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <div class="label-line">
+          <span>Cell phone</span>
+          <div class="line"></div>
+        </div>
+        <div class="password-box2">
+          <input type="text" id="idPhone" placeholder="00 00 00 00 00">
+        </div>
+      </div>
+
+      <button class="save-btn_c2" type="button" id="saveIdBtn">
+        <img src="images/Save Icon.png" alt="icon"> Save
+      </button>
+
+    </form>
+  </div>
+
+  <script>
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+      document.getElementById('overlay').classList.toggle('show');
+    }
+
+    function closeSidebar() {
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('overlay').classList.remove('show');
+    }
+
+    function goBack() {
+      window.location.href = "identity.html";
+    }
+  </script>
+
+  <script src="api.js"></script>
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const editId = urlParams.get('id');
+
+    if (editId) {
+      api.get(`/items/${editId}`).then(res => {
+        if(res && res.item && res.item.data) {
+           document.getElementById('idFirst').value = res.item.data.firstName || '';
+           document.getElementById('idLast').value = res.item.data.lastName || '';
+           document.getElementById('idGender').value = res.item.data.gender || '';
+           document.getElementById('idEmail').value = res.item.data.email || '';
+           document.getElementById('idDob').value = res.item.data.birthDate || '';
+           document.getElementById('idPhone').value = res.item.data.cellPhone || '';
+           document.getElementById('idOccupation').value = res.item.data.occupation || '';
+           document.getElementById('idCompany').value = res.item.data.company || '';
+           document.getElementById('idDepartment').value = res.item.data.department || '';
+           document.getElementById('idJobTitle').value = res.item.data.jobTitle || '';
+           document.getElementById('idAddress').value = res.item.data.address || '';
+        }
+      }).catch(err => console.error(err));
+    }
+
+    document.getElementById('saveIdBtn').addEventListener('click', async () => {
+      const firstName = document.getElementById('idFirst').value;
+      const lastName = document.getElementById('idLast').value;
+      const gender = document.getElementById('idGender').value;
+      const email = document.getElementById('idEmail').value;
+      const birthDate = document.getElementById('idDob').value;
+      const cellPhone = document.getElementById('idPhone').value;
+      const occupation = document.getElementById('idOccupation').value;
+      const company = document.getElementById('idCompany').value;
+      const department = document.getElementById('idDepartment').value;
+      const jobTitle = document.getElementById('idJobTitle').value;
+      const address = document.getElementById('idAddress').value;
+
+      try {
+        if (editId) {
+          await api.put(`/items/${editId}`, {
+            type: 'identity',
+            title: firstName ? firstName + ' ' + (lastName || '') : 'New Identity',
+            data: { firstName, lastName, gender, email, birthDate, cellPhone, occupation, company, department, jobTitle, address }
+          });
+        } else {
+          await api.post('/items', {
+            type: 'identity',
+            title: firstName ? firstName + ' ' + (lastName || '') : 'New Identity',
+            data: { firstName, lastName, gender, email, birthDate, cellPhone, occupation, company, department, jobTitle, address }
+          });
+        }
+        window.location.href = 'identity.html';
+      } catch (err) {
+        alert(err.message);
+      }
+    });
+  </script>
+</body>
+
+</html>

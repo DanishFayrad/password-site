@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Help & Support</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/settings.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+</head>
+
+<body>
+
+  <div class="layout">
+
+
+        <div class="sidebar" id="sidebar">
+        <div class="logo">
+            <div class="logo-icon">
+                <img src="images/iCON (2).png">
+            </div>
+            <span>Password Manager</span>
+        </div>
+
+        <ul class="menu">
+            <li >
+                <a href="home_screen1.html">
+                    <img src="images/3 lines.png"> My Items
+                </a>
+            </li>
+
+            <li>
+                <a href="add items.html">
+                    <img src="images/Vector (15).png"> Add Items
+                </a>
+            </li>
+
+            <li>
+                <a href="login_page.html">
+                    <img src="images/Vector (16).png"> Login
+                </a>
+            </li>
+
+            <li>
+                <a href="credit_card.html">
+                    <img src="images/Group (1).png"> Credit Card
+                </a>
+            </li>
+
+            <li>
+                <a href="secure_notes.html">
+                    <img src="images/icon-park-solid_notes.png"> Secure Notes
+                </a>
+            </li>
+
+            <li>
+                <a href="identity.html">
+                    <img src="images/Vector (17).png"> Identity
+                </a>
+            </li>
+        </ul>
+
+        <ul class="menu second">
+            <li>
+                <a href="favourites.html">
+                    <img src="images/Vector (18).png"> Favorites
+                </a>
+            </li>
+
+            <li>
+                <a href="settings.html">
+                    <img src="images/Setting Icon.png"> Settings
+                </a>
+            </li>
+        </ul>
+
+        <ul class="menu second">
+            <li><img src="images/PRO ICON.png"> Premium Plans</li>
+            <li><img src="images/Vector (19).png"> Terms and Condition</li>
+            <li><img src="images/Vector (20).png"> Privacy Policy</li>
+        </ul>
+
+        <div class="sidebar-card">
+            <div>Password Safety<br>Made Simple</div>
+            <button>Pro</button>
+            <img src="images/Group.png" class="card-img">
+        </div>
+    </div>
+
+
+
+    <div class="main-content">
+
+
+      <div class="topbar">
+        <div class="topbar-left">
+          <button class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <button class="back-btn" onclick="window.location.href='settings.html'">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24">
+              <path d="M15 19l-7-7 7-7" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            Help &amp; Support
+          </button>
+        </div>
+        <div class="topbar-right">
+          <span class="pro-badge">
+            <img src="images/PRO ICON.png" alt="Pro" style="height: 10px; width: 10px;">
+            Pro
+          </span>
+        </div>
+      </div>
+
+
+      <div class="help-grid">
+
+
+        <div class="help-col">
+
+
+          <div class="help-item">
+            <div class="help-item-left">
+              <div class="help-icon">
+                <img src="images/msg.png" alt="Message Icon"">
+                            </div>
+                            <span>hello@devsrank.com</span>
+                        </div>
+                        <svg class=" arrow" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#666"
+                  stroke-width="2">
+                <path d="M9 18l6-6-6-6" />
+                </svg>
+              </div>
+
+
+              <div class="help-item">
+                <div class="help-item-left">
+                  <div class="help-icon">
+                    <img src="images/phone.png" alt="Phone Icon">
+                  </div>
+                  <span>+92 300 1234968</span>
+                </div>
+                <svg class="arrow" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#666"
+                  stroke-width="2">
+                  <path d="M9 18l6-6-6-6" />
+                </svg>
+              </div>
+
+            </div>
+
+
+            <div class="help-col">
+
+
+              <div class="help-item">
+                <div class="help-item-left">
+                  <div class="help-icon">
+                    <img src="images/com.png" alt="Phone Icon">
+
+                  </div>
+                  <span>www.devsrank.com</span>
+                </div>
+                <svg class="arrow" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#666"
+                  stroke-width="2">
+                  <path d="M9 18l6-6-6-6" />
+                </svg>
+              </div>
+
+
+              <div class="help-item">
+                <div class="help-item-left">
+                  <div class="help-icon">
+                    <img src="images/whatsapp.png" alt="Phone Icon">
+
+                  </div>
+                  <span>+92 300 1234968</span>
+                </div>
+                <svg class="arrow" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#666"
+                  stroke-width="2">
+                  <path d="M9 18l6-6-6-6" />
+                </svg>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <div class="sidebar-overlay" id="overlay"></div>
+      <script>
+        const menuItems = document.querySelectorAll('.menu li');
+        const hamburger = document.getElementById('hamburger');
+        const sidebar = document.querySelector('.sidebar');
+        const overlay = document.getElementById('overlay');
+
+        hamburger.addEventListener('click', () => {
+          sidebar.classList.toggle('open');
+          overlay.classList.toggle('active');
+        });
+
+        overlay.addEventListener('click', () => {
+          sidebar.classList.remove('open');
+          overlay.classList.remove('active');
+        });
+        menuItems.forEach(item => {
+          item.addEventListener('click', function () {
+            menuItems.forEach(li => li.classList.remove('active'));
+            this.classList.add('active');
+          });
+        });
+
+        document.querySelectorAll('.help-item').forEach(item => {
+          item.addEventListener('mouseenter', function () {
+            this.style.transform = 'translateX(4px)';
+          });
+          item.addEventListener('mouseleave', function () {
+            this.style.transform = 'translateX(0)';
+          });
+        });
+      </script>
+</body>
+
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Identity</title>
+  <link rel="stylesheet" href="css/identity3.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+</head>
+
+<body>
+
+
+  <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+  <div class="layout">
+
+
+      <div class="sidebar" id="sidebar">
+        <div class="logo">
+            <div class="logo-icon">
+                <img src="images/iCON (2).png">
+            </div>
+            <span>Password Manager</span>
+            <button class="sidebar-close" id="sidebarClose" onclick="closeSidebar()">&#10005;</button>
+        </div>
+
+        <ul class="menu">
+            <li >
+                <a href="home_screen1.html">
+                    <img src="images/3 lines.png"> My Items
+                </a>
+            </li>
+
+            <li>
+                <a href="add items.html">
+                    <img src="images/Vector (15).png"> Add Items
+                </a>
+            </li>
+
+            <li>
+                <a href="login_page.html">
+                    <img src="images/Vector (16).png"> Login
+                </a>
+            </li>
+
+            <li>
+                <a href="credit_card.html">
+                    <img src="images/Group (1).png"> Credit Card
+                </a>
+            </li>
+
+            <li>
+                <a href="secure_notes.html">
+                    <img src="images/icon-park-solid_notes.png"> Secure Notes
+                </a>
+            </li>
+
+            <li class="active">
+                <a href="identity.html">
+                    <img src="images/Vector (17).png"> Identity
+                </a>
+            </li>
+        </ul>
+
+        <ul class="menu second">
+            <li>
+                <a href="favourites.html">
+                    <img src="images/Vector (18).png"> Favorites
+                </a>
+            </li>
+
+            <li>
+                <a href="settings.html">
+                    <img src="images/Setting Icon.png"> Settings
+                </a>
+            </li>
+        </ul>
+
+        <ul class="menu second">
+            <li><img src="images/PRO ICON.png"> Premium Plans</li>
+            <li><img src="images/Vector (19).png"> Terms and Condition</li>
+            <li><img src="images/Vector (20).png"> Privacy Policy</li>
+        </ul>
+
+        <div class="sidebar-card">
+            <div>Password Safety<br>Made Simple</div>
+            <button>Pro</button>
+            <img src="images/Group.png" class="card-img">
+        </div>
+    </div>
+
+
+  <div class="container">
+
+
+    <div class="header">
+      <div class="header-left">
+        <button class="hamburger" id="hamburger" onclick="toggleSidebar()">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <img src="images/BACK ARROW.png" class="nav-arrow-back" onclick="goBack()" alt="arrow">
+        <h3>Identity</h3>
+      </div>
+      <button class="pro-btn">
+        <img src="images/PRO ICON (1).png" alt="icon"> Pro
+      </button>
+    </div>
+
+
+    <div id="itemsContainer"></div>
+
+  </div>
+  </div>
+
+  <script src="api.js"></script>
+  <script>
+    let items = [];
+
+    async function loadItems() {
+      try {
+        const res = await api.get('/items/type/identity');
+        items = res.items || [];
+        if (items.length === 0) {
+          window.location.href = "identity.html";
+          return;
+        }
+        renderItems();
+      } catch (err) {
+        console.error('Failed to load identity items', err);
+      }
+    }
+
+    function getSubtext(item) {
+      return item.data.email || 'Identity';
+    }
+
+    function heartSVG(isFav, index) {
+      return `
+  <svg onclick="toggleFavorite(event, ${index})"
+    class="heart-icon"
+    xmlns="http://www.w3.org/2000/svg"
+    width="20" height="20" viewBox="0 0 24 24">
+    <path
+      d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5
+      2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09
+      C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5
+      c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+      fill="${isFav ? '#EF233C' : 'none'}"
+      stroke="${isFav ? '#EF233C' : 'rgba(255,255,255,0.6)'}"
+      stroke-width="1.5"/>
+  </svg>`;
+    }
+
+    function cardHTML(item, index) {
+      return `
+  <div class="item-card" onclick="editItem(event, ${index})" style="cursor:pointer;">
+    <div class="item-left">
+      <img src="images/Vector (32).png" class="item-logo">
+      <div class="item-info">
+        <h4>${item.title}</h4>
+        <p style="margin: 0; color: #94a3b8; font-size: 13px;">${getSubtext(item)}</p>
+      </div>
+    </div>
+    <div class="item-right">
+      ${heartSVG(item.is_favorite, index)}
+      <div class="dots-wrapper">
+        <img src="images/dots.png" onclick="toggleMenu(event, ${index})">
+        <div class="dropdown" id="menu-${index}">
+          <div class="dropdown-item" onclick="editItem(event, ${index})">
+            <span class="circle"></span> Edit
+          </div>
+          <div class="dropdown-item" onclick="deleteItem(event, ${index})">
+            <span class="circle"></span> Delete
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+    }
+
+    function renderItems() {
+      document.getElementById("itemsContainer").innerHTML =
+        items.map((item, i) => cardHTML(item, i)).join("");
+    }
+
+    async function toggleFavorite(e, index) {
+      if (e) e.stopPropagation();
+      const item = items[index];
+      try {
+        const newFav = !item.is_favorite;
+        item.is_favorite = newFav;
+        if (e && e.currentTarget) {
+          const path = e.currentTarget.querySelector('path');
+          if (path) {
+            path.setAttribute('fill', newFav ? '#EF233C' : 'none');
+            path.setAttribute('stroke', newFav ? '#EF233C' : 'rgba(255,255,255,0.6)');
+          }
+        }
+        const res = await api.patch(`/items/${item.id}/favorite`);
+        item.is_favorite = res.is_favorite;
+        if (e && e.currentTarget && res.is_favorite !== newFav) {
+          const path = e.currentTarget.querySelector('path');
+          if (path) {
+            path.setAttribute('fill', res.is_favorite ? '#EF233C' : 'none');
+            path.setAttribute('stroke', res.is_favorite ? '#EF233C' : 'rgba(255,255,255,0.6)');
+          }
+        }
+      } catch (err) {
+        console.error('Failed to update favorite status', err);
+      }
+    }
+
+    function toggleMenu(e, index) {
+      if (e) e.stopPropagation();
+      const menu = document.getElementById("menu-" + index);
+      document.querySelectorAll(".dropdown").forEach(m => {
+        if (m !== menu) m.style.display = "none";
+      });
+      menu.style.display = menu.style.display === "block" ? "none" : "block";
+    }
+
+    function editItem(e, index) {
+      if (e) e.stopPropagation();
+      window.location.href = 'identity2.html?id=' + items[index].id;
+    }
+
+    async function deleteItem(e, index) {
+      if (e) e.stopPropagation();
+      const item = items[index];
+      if (confirm("Are you sure you want to delete this identity?")) {
+        try {
+          await api.delete(`/items/${item.id}`);
+          items.splice(index, 1);
+          if (items.length === 0) {
+            window.location.href = "identity.html";
+          } else {
+            renderItems();
+          }
+        } catch (err) {
+          console.error(err);
+        }
+      }
+    }
+
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest(".dots-wrapper")) {
+        document.querySelectorAll(".dropdown").forEach(m => m.style.display = "none");
+      }
+    });
+
+    loadItems();
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+      document.getElementById('overlay').classList.toggle('show');
+    }
+
+    function closeSidebar() {
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('overlay').classList.remove('show');
+    }
+
+    function goBack() {
+      window.location.href = "identity2.html";
+    }
+  </script>
+
+</body>
+
+</html>

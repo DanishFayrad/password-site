@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Password Manager</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+    <div class="splash">
+
+
+        <div class="center">
+            <img src="images/iCON.png" class="icon-one">
+            <h1>Password Manager</h1>
+        </div>
+
+
+        <div class="bottom">
+            <p>Powered by ❤️</p>
+            <h3>DEVSRANK</h3>
+            <div class="progress"></div>
+        </div>
+
+    </div>
+
+
+
+
+    <script src="api.js"></script>
+    <script>
+        async function checkStatus() {
+            let targetUrl = "welcome.html";
+            try {
+                const res = await api.get('/auth/status');
+                if (res.isConfigured) {
+                    targetUrl = "unlock.html";
+                }
+            } catch (err) {
+                console.error(err);
+            }
+
+            const isFirstTime = !localStorage.getItem('splashShown');
+            if (isFirstTime) {
+                localStorage.setItem('splashShown', 'true');
+                setTimeout(() => {
+                    window.location.href = targetUrl;
+                }, 3000);
+            } else {
+                window.location.href = targetUrl;
+            }
+        }
+        checkStatus();
+    </script>
+</body>
+
+</html>

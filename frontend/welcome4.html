@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Password Manager</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <div class="main-wrapper">
+
+
+        <div class="text-section-four">
+
+            <h1 class="main-title-four">
+                Help Us Grow
+            </h1>
+
+            <p class="subtitle-four">
+                Grow stronger together with your feedback
+            </p>
+
+
+            <div class="slider-dots">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot active"></span>
+            </div>
+
+            <button class="btn-primary" onclick="goNext()">
+                Continue →
+            </button>
+
+        </div>
+
+
+        <div class="image-section-four">
+            <img src="images/iCON (1).png" alt="security">
+        </div>
+
+    </div>
+
+
+    <script>
+        function goNext() {
+            localStorage.setItem("splashSeen", "true");
+            window.location.href = "Master-password.html";
+        }
+    </script>
+
+</body>
+
+</html>

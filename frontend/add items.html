@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Items UI</title>
+  <link rel="stylesheet" href="css/additems.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+</head>
+
+<body>
+
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+  <div class="sidebar" id="sidebar">
+    <div class="logo">
+      <div class="logo-icon">
+        <img src="images/iCON (2).png">
+      </div>
+      <span>Password Manager</span>
+    </div>
+
+    <ul class="menu">
+      <li>
+        <a href="home_screen1.html">
+          <img src="images/3 lines.png"> My Items
+        </a>
+      </li>
+
+      <li class="active">
+        <a href="add items.html">
+          <img src="images/Vector (15).png"> Add Items
+        </a>
+      </li>
+
+      <li>
+        <a href="login_page.html">
+          <img src="images/Vector (16).png"> Login
+        </a>
+      </li>
+
+      <li>
+        <a href="credit_card.html">
+          <img src="images/Group (1).png"> Credit Card
+        </a>
+      </li>
+
+      <li>
+        <a href="secure_notes.html">
+          <img src="images/icon-park-solid_notes.png"> Secure Notes
+        </a>
+      </li>
+ 
+      <li>
+        <a href="identity.html">
+          <img src="images/Vector (17).png"> Identity
+        </a>
+      </li>
+    </ul>
+
+    <ul class="menu second">
+      <li>
+        <a href="favourites.html">
+          <img src="images/Vector (18).png"> Favorites
+        </a>
+      </li>
+
+      <li>
+        <a href="settings.html">
+          <img src="images/Setting Icon.png"> Settings
+        </a>
+      </li>
+    </ul>
+
+    <ul class="menu second">
+      <li><img src="images/PRO ICON.png"> Premium Plans</li>
+      <li><img src="images/Vector (19).png"> Terms and Condition</li>
+      <li><img src="images/Vector (20).png"> Privacy Policy</li>
+    </ul>
+
+    <div class="sidebar-card">
+      <div>Password Safety<br>Made Simple</div>
+      <button>Pro</button>
+      <img src="images/Group.png" class="card-img">
+    </div>
+  </div>
+
+
+  <div class="main-h2">
+    <div class="content-wrapper">
+
+
+      <div class="topbar-2">
+
+        <button id="menuToggle" class="hamburger" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+
+        <h2>Add Items</h2>
+
+        <button class="pro">
+          <img src="images/PRO ICON (1).png" alt="Pro">
+          <span>Pro</span>
+        </button>
+      </div>
+
+
+      <div class="container-add-items">
+        <div class="cards-add-items">
+
+          <a href="login2.html" class="card-link">
+            <div class="card blue">
+              <div class="icon-add-items">
+                <img src="images/lock blue.png" alt="Login">
+              </div>
+              <p class="card-text-additems">Login</p>
+            </div>
+          </a>
+
+          <a href="credit_card2.html" class="card-link">
+            <div class="card green">
+              <div class="icon-add-items">
+                <img src="images/card green.png" alt="Credit Card">
+              </div>
+              <p class="card-text-additems">Credit Card</p>
+            </div>
+          </a>
+
+          <a href="secure_notes2.html" class="card-link">
+            <div class="card purple">
+              <div class="icon-add-items">
+                <img src="images/TEXT (2).png" alt="Secure Note">
+              </div>
+              <p class="card-text-additems">Secure Note</p>
+            </div>
+          </a>
+
+          <a href="identity2.html" class="card-link">
+            <div class="card orange">
+              <div class="icon-add-items">
+                <img src="images/TEXT (3).png" alt="Identity">
+              </div>
+              <p class="card-text-additems">Identity</p>
+            </div>
+          </a>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const menuBtn = document.getElementById("menuToggle");
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("sidebarOverlay");
+    const closeBtn = document.getElementById("closeSidebarBtn");
+
+    function openSidebar() {
+      sidebar.classList.add("active");
+      overlay.classList.add("active");
+    }
+
+    function closeSidebar() {
+      sidebar.classList.remove("active");
+      overlay.classList.remove("active");
+    }
+
+
+    menuBtn.addEventListener("click", openSidebar);
+
+
+    closeBtn.addEventListener("click", closeSidebar);
+
+
+    overlay.addEventListener("click", closeSidebar);
+
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeSidebar();
+    });
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Note</title>
+  <link rel="stylesheet" href="css/secure_notes2.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+</head>
+
+<body>
+
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+      <div class="sidebar" id="sidebar">
+        <div class="logo">
+            <div class="logo-icon">
+                <img src="images/iCON (2).png">
+            </div>
+            <span>Password Manager</span>
+        </div>
+
+        <ul class="menu">
+            <li >
+                <a href="home_screen1.html">
+                    <img src="images/3 lines.png"> My Items
+                </a>
+            </li>
+
+            <li>
+                <a href="add items.html">
+                    <img src="images/Vector (15).png"> Add Items
+                </a>
+            </li>
+
+            <li>
+                <a href="login_page.html">
+                    <img src="images/Vector (16).png"> Login
+                </a>
+            </li>
+
+            <li>
+                <a href="credit_card.html">
+                    <img src="images/Group (1).png"> Credit Card
+                </a>
+            </li>
+
+            <li class="active">
+                <a href="secure_notes.html">
+                    <img src="images/icon-park-solid_notes.png"> Secure Notes
+                </a>
+            </li>
+
+            <li>
+                <a href="identity.html">
+                    <img src="images/Vector (17).png"> Identity
+                </a>
+            </li>
+        </ul>
+
+        <ul class="menu second">
+            <li>
+                <a href="favourites.html">
+                    <img src="images/Vector (18).png"> Favorites
+                </a>
+            </li>
+
+            <li>
+                <a href="settings.html">
+                    <img src="images/Setting Icon.png"> Settings
+                </a>
+            </li>
+        </ul>
+
+        <ul class="menu second">
+            <li><img src="images/PRO ICON.png"> Premium Plans</li>
+            <li><img src="images/Vector (19).png"> Terms and Condition</li>
+            <li><img src="images/Vector (20).png"> Privacy Policy</li>
+        </ul>
+
+        <div class="sidebar-card">
+            <div>Password Safety<br>Made Simple</div>
+            <button>Pro</button>
+            <img src="images/Group.png" class="card-img">
+        </div>
+    </div>
+
+
+  <div class="container">
+
+
+    <div class="header">
+      <div class="header-left">
+
+
+        <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <img src="images/BACK ARROW.png" class="nav-arrow-back" onclick="goBack()" alt="Back">
+        <h3>Secure Notes</h3>
+      </div>
+
+      <button class="pro-btn">
+        <img src="images/PRO ICON (1).png" alt=""> Pro
+      </button>
+    </div>
+
+
+    <div class="icon-box-s2">
+      <img src="images/Group 1000003605.png" alt="icon">
+      <p>Secure Notes<img src="images/edit_svgrepo.com.png" alt="edit"></p>
+    </div>
+
+
+    <div class="note-textarea-box">
+      <textarea id="noteText" maxlength="1000" placeholder="Type your notes"
+        oninput="document.getElementById('charCount').textContent = this.value.length + '/1000'"></textarea>
+      <span class="char-count" id="charCount">0/1000</span>
+    </div>
+
+
+
+    <button class="save-btn_c2" id="saveNoteBtn">
+      <img src="images/Save Icon.png" alt=""> Save
+    </button>
+  </div>
+
+  <script>
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+
+    function openSidebar() {
+      sidebar.classList.add('open');
+      overlay.classList.add('active');
+      hamburgerBtn.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeSidebar() {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('active');
+      hamburgerBtn.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    hamburgerBtn.addEventListener('click', () => {
+      sidebar.classList.contains('open') ? closeSidebar() : openSidebar();
+    });
+
+    overlay.addEventListener('click', closeSidebar);
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 768) closeSidebar();
+    });
+
+    function goBack() {
+      window.location.href = 'secure_notes.html';
+    }
+    document.getElementById('sidebarCloseBtn').addEventListener('click', closeSidebar);
+  </script>
+
+
+  <script src="api.js"></script>
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const editId = urlParams.get('id');
+
+    if (editId) {
+      api.get(`/items/${editId}`).then(res => {
+        if(res && res.item && res.item.data) {
+           const textArea = document.getElementById('noteText');
+           textArea.value = res.item.data.content || '';
+           document.getElementById('charCount').textContent = textArea.value.length + '/1000';
+        }
+      }).catch(err => console.error(err));
+    }
+
+    document.getElementById('saveNoteBtn').addEventListener('click', async () => {
+      const content = document.getElementById('noteText').value;
+      try {
+        if (editId) {
+          await api.put(`/items/${editId}`, {
+            type: 'note',
+            title: 'Secure Note',
+            data: { content }
+          });
+        } else {
+          await api.post('/items', {
+            type: 'note',
+            title: 'Secure Note',
+            data: { content }
+          });
+        }
+        window.location.href = 'secure_notes.html';
+      } catch (err) {
+        alert(err.message);
+      }
+    });
+  </script>
+</body>
+
+</html>

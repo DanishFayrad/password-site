@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Items</title>
+  <link rel="stylesheet" href="css/credit_card2.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+</head>
+
+<body>
+
+
+  <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+
+      <div class="sidebar" id="sidebar">
+        <div class="logo">
+            <div class="logo-icon">
+                <img src="images/iCON (2).png">
+            </div>
+            <span>Password Manager</span>
+        </div>
+
+        <ul class="menu">
+            <li >
+                <a href="home_screen1.html">
+                    <img src="images/3 lines.png"> My Items
+                </a>
+            </li>
+
+            <li>
+                <a href="add items.html">
+                    <img src="images/Vector (15).png"> Add Items
+                </a>
+            </li>
+
+            <li>
+                <a href="login_page.html">
+                    <img src="images/Vector (16).png"> Login
+                </a>
+            </li>
+
+            <li class="active">
+                <a href="credit_card.html">
+                    <img src="images/Group (1).png"> Credit Card
+                </a>
+            </li>
+
+            <li>
+                <a href="secure_notes.html">
+                    <img src="images/icon-park-solid_notes.png"> Secure Notes
+                </a>
+            </li>
+
+            <li>
+                <a href="identity.html">
+                    <img src="images/Vector (17).png"> Identity
+                </a>
+            </li>
+        </ul>
+
+        <ul class="menu second">
+            <li>
+                <a href="favourites.html">
+                    <img src="images/Vector (18).png"> Favorites
+                </a>
+            </li>
+
+            <li>
+                <a href="settings.html">
+                    <img src="images/Setting Icon.png"> Settings
+                </a>
+            </li>
+        </ul>
+
+        <ul class="menu second">
+            <li><img src="images/PRO ICON.png"> Premium Plans</li>
+            <li><img src="images/Vector (19).png"> Terms and Condition</li>
+            <li><img src="images/Vector (20).png"> Privacy Policy</li>
+        </ul>
+
+        <div class="sidebar-card">
+            <div>Password Safety<br>Made Simple</div>
+            <button>Pro</button>
+            <img src="images/Group.png" class="card-img">
+        </div>
+    </div>
+
+
+  <div class="container">
+
+
+    <div class="header">
+      <div class="header-left">
+
+        <button class="hamburger" onclick="openSidebar()">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <img src="images/BACK ARROW.png" class="nav-arrow-back" onclick="goBack()" alt="arrow">
+        <h3>Credit Card</h3>
+      </div>
+      <button class="pro-btn"><img src="images/PRO ICON (1).png" alt="icon"> Pro</button>
+    </div>
+
+
+    <div class="icon-box">
+      <img src="images/Group 1000003457.png" alt="icon">
+      <p>Credit Card<img src="images/edit_svgrepo.com.png" alt="icon"></p>
+    </div>
+
+
+    <form>
+
+      <div class="input-group">
+        <div class="label-line">
+          <span>Card Holder Name</span>
+          <div class="line"></div>
+        </div>
+        <div class="password-box2">
+          <input type="text" id="ccName" placeholder="Enter Card Holder Name">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <div class="label-line">
+          <span>Card Number</span>
+          <div class="line"></div>
+        </div>
+        <div class="password-box">
+          <input type="password" id="ccNum" placeholder="Enter Card Number">
+          <span id="togglePassword">
+            <img src="images/hide_svgrepo.com (1).png" id="eyeIcon" alt="icon">
+          </span>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <div class="label-line">
+          <span>Card Type</span>
+          <div class="line"></div>
+        </div>
+        <div class="password-box2">
+          <input type="text" id="ccType" placeholder="Enter Card Type">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <div class="label-line">
+          <span>Expiry Month / Year - CVV</span>
+          <div class="line"></div>
+        </div>
+        <div class="password-box2">
+          <input type="text" id="ccExp" placeholder="MM/YY - CVV">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <div class="label-line">
+          <span>PIN</span>
+          <div class="line"></div>
+        </div>
+        <div class="password-box2">
+          <input type="text" id="ccPin" placeholder="Enter PIN">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <div class="label-line">
+          <span>Postal or Zip Code</span>
+          <div class="line"></div>
+        </div>
+        <div class="password-box2">
+          <input type="text" id="ccZip" placeholder="Enter Postal / Zip Code">
+        </div>
+      </div>
+      <button class="save-btn_c2" type="button" id="saveCardBtn">
+        <img src="images/Save Icon.png" alt="icon"> Save
+      </button>
+    </form>
+  </div>
+
+  <script>
+    function goBack() {
+      window.location.href = "credit_card.html";
+    }
+
+    function openSidebar() {
+      document.getElementById('sidebar').classList.add('open');
+      document.getElementById('overlay').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeSidebar() {
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('overlay').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+
+    document.querySelectorAll('.sidebar .menu li a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        closeSidebar();
+      });
+    });
+  </script>
+
+  <script src="api.js"></script>
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const editId = urlParams.get('id');
+
+    if (editId) {
+      api.get(`/items/${editId}`).then(res => {
+        if(res && res.item && res.item.data) {
+           document.getElementById('ccName').value = res.item.data.cardHolderName || '';
+           document.getElementById('ccNum').value = res.item.data.cardNumber || '';
+           document.getElementById('ccType').value = res.item.data.cardType || '';
+           document.getElementById('ccExp').value = res.item.data.expiry || '';
+           document.getElementById('ccPin').value = res.item.data.pin || '';
+           document.getElementById('ccZip').value = res.item.data.postalCode || '';
+        }
+      }).catch(err => console.error(err));
+    }
+
+    document.getElementById('saveCardBtn').addEventListener('click', async () => {
+      const cardHolderName = document.getElementById('ccName').value;
+      const cardNumber = document.getElementById('ccNum').value;
+      const cardType = document.getElementById('ccType').value;
+      const expiry = document.getElementById('ccExp').value;
+      const pin = document.getElementById('ccPin').value;
+      const postalCode = document.getElementById('ccZip').value;
+
+      try {
+        if (editId) {
+          await api.put(`/items/${editId}`, {
+            type: 'card',
+            title: cardHolderName ? cardHolderName + ' Card' : 'New Card',
+            data: { cardHolderName, cardNumber, cardType, expiry, pin, postalCode }
+          });
+        } else {
+          await api.post('/items', {
+            type: 'card',
+            title: cardHolderName ? cardHolderName + ' Card' : 'New Card',
+            data: { cardHolderName, cardNumber, cardType, expiry, pin, postalCode }
+          });
+        }
+        window.location.href = 'credit_card.html';
+      } catch (err) {
+        alert(err.message);
+      }
+    });
+  </script>
+</body>
+
+</html>
